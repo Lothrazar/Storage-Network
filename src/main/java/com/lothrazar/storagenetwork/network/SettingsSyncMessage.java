@@ -4,6 +4,7 @@ import java.util.function.Supplier;
 import com.lothrazar.storagenetwork.api.EnumSortType;
 import com.lothrazar.storagenetwork.api.ITileNetworkSync;
 import com.lothrazar.storagenetwork.item.remote.ContainerNetworkCraftingRemote;
+import com.lothrazar.storagenetwork.item.remote.ContainerNetworkExpandedRemote;
 import com.lothrazar.storagenetwork.item.remote.ContainerNetworkRemote;
 import com.lothrazar.storagenetwork.item.remote.ItemRemote;
 import net.minecraft.core.BlockPos;
@@ -47,22 +48,25 @@ public class SettingsSyncMessage {
           tileEntity.setChanged();
         }
       }
-      else if (player.containerMenu instanceof ContainerNetworkCraftingRemote remoteContainer) {
-        ItemStack stackPlayerHeld = remoteContainer.getRemote();
-        if (stackPlayerHeld.getItem() instanceof ItemRemote) {
-          ItemRemote.setSort(stackPlayerHeld, message.sort);
-          ItemRemote.setDownwards(stackPlayerHeld, message.direction);
-          ItemRemote.setJeiSearchSynced(stackPlayerHeld, message.jeiSync);
-          ItemRemote.setAutoFocus(stackPlayerHeld, message.autoFocus);
+      else {
+        ItemStack remote;
+        if (player.containerMenu instanceof ContainerNetworkCraftingRemote menu) {
+          remote = menu.getRemote();
         }
-      }
-      else if (player.containerMenu instanceof ContainerNetworkRemote rcc) {
-        ItemStack stackPlayerHeld = rcc.getRemote();
-        if (stackPlayerHeld.getItem() instanceof ItemRemote) {
-          ItemRemote.setSort(stackPlayerHeld, message.sort);
-          ItemRemote.setDownwards(stackPlayerHeld, message.direction);
-          ItemRemote.setJeiSearchSynced(stackPlayerHeld, message.jeiSync);
-          ItemRemote.setAutoFocus(stackPlayerHeld, message.autoFocus);
+        else if (player.containerMenu instanceof ContainerNetworkExpandedRemote menu) {
+          remote = menu.getRemote();
+        }
+        else if (player.containerMenu instanceof ContainerNetworkRemote menu) {
+          remote = menu.getRemote();
+        }
+        else {
+          return;
+        }
+        if (remote.getItem() instanceof ItemRemote) {
+          ItemRemote.setSort(remote, message.sort);
+          ItemRemote.setDownwards(remote, message.direction);
+          ItemRemote.setJeiSearchSynced(remote, message.jeiSync);
+          ItemRemote.setAutoFocus(remote, message.autoFocus);
         }
       }
     });
