@@ -3,6 +3,7 @@ package com.lothrazar.storagenetwork.block.expand;
 import com.lothrazar.storagenetwork.block.main.TileMain;
 import com.lothrazar.storagenetwork.gui.ContainerNetwork;
 import com.lothrazar.storagenetwork.gui.NetworkCraftingInventory;
+import com.lothrazar.storagenetwork.gui.NetworkScreenSize;
 import com.lothrazar.storagenetwork.gui.slot.SlotCraftingNetwork;
 import com.lothrazar.storagenetwork.registry.SsnRegistry;
 import net.minecraft.core.BlockPos;
@@ -26,11 +27,10 @@ public class ContainerNetworkInventoryExpanded extends ContainerNetwork {
     tile = (TileInventoryExpanded) world.getBlockEntity(pos);
     setCraftMatrix(new NetworkCraftingInventory(this));
     access = ContainerLevelAccess.create(world, pos);
-    this.yPlayer = 256 + 196;
-    this.yCrafting = this.yPlayer - 64 + 7;
+    positionExpandedSlots(world);
     this.playerInv = playerInv;
     SlotCraftingNetwork slotCraftOutput = new SlotCraftingNetwork(this, playerInv.player, getCraftMatrix(), resultInventory, 0,
-        101, yPlayer - 46 + 7);
+        NetworkScreenSize.EXPANDED_CRAFTING_LEFT + 101, yPlayer - 46 + 7);
     slotCraftOutput.setTileMain(getTileMain());
     addSlot(slotCraftOutput);
     bindGrid();

@@ -18,12 +18,9 @@ public class ScreenNetworkInventoryExpanded extends AbstractNetworkScreen<Contai
   public ScreenNetworkInventoryExpanded(ContainerNetworkInventoryExpanded container, Inventory inv, Component name) {
     super(container, inv, name);
     tile = container.tile;
-    network = new NetworkWidget(this, NetworkScreenSize.EXPANDED);
-    //TODO: refactor this calculation
-    imageHeight = NetworkWidget.player.height() + NetworkWidget.crafting.height()
-        + NetworkWidget.row.height() * network.getSize().lines()
-        + NetworkWidget.head.height();
-    imageWidth = 256 + 12 * 18;//scrollWidth
+    network = new NetworkWidget(this, NetworkScreenSize.EXPANDED, container.getExpandedRows());
+    imageHeight = NetworkScreenSize.EXPANDED_FRAME_HEIGHT + NetworkWidget.row.height() * network.getLines();
+    imageWidth = network.scrollWidth;
   }
 
   @Override

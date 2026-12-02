@@ -19,11 +19,9 @@ public class ScreenNetworkExpandedRemote extends AbstractNetworkScreen<Container
     super(screenContainer, inv, titleIn);
     //since the rightclick action forces only MAIN_HAND openings, is ok
     this.remote = screenContainer.getRemote();
-    network = new NetworkWidget(this, NetworkScreenSize.EXPANDED);
-    imageHeight = NetworkWidget.player.height() + NetworkWidget.crafting.height()
-        + NetworkWidget.row.height() * network.getSize().lines()
-        + NetworkWidget.head.height();
-    imageWidth = 256 + 12 * 18;//scrollWidth
+    network = new NetworkWidget(this, NetworkScreenSize.EXPANDED, screenContainer.getExpandedRows());
+    imageHeight = NetworkScreenSize.EXPANDED_FRAME_HEIGHT + NetworkWidget.row.height() * network.getLines();
+    imageWidth = network.scrollWidth;
   }
 
   @Override
