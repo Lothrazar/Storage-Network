@@ -64,18 +64,22 @@ public class NetworkWidget {
   private final NetworkScreenSize size;
 
   public NetworkWidget(IGuiNetwork gui, NetworkScreenSize size) {
+    this(gui, size, size.lines());
+  }
+
+  public NetworkWidget(IGuiNetwork gui, NetworkScreenSize size, int rows) {
     this.gui = gui;
     stacks = Lists.newArrayList();
     slots = Lists.newArrayList();
     this.size = size;
-    setScreenSize();
+    setScreenSize(rows);
     PacketRegistry.INSTANCE.sendToServer(new RequestMessage());
     lastClick = System.currentTimeMillis();
   }
 
-  private void setScreenSize() {
+  private void setScreenSize(int rows) {
     int buffer = 0;
-    setLines(size.lines());
+    setLines(rows);
     setColumns(size.columns());
     switch (size) {
       case NORMAL:
@@ -86,7 +90,7 @@ public class NetworkWidget {
       case EXPANDED:
         buffer = -10;
         this.xNetwork = 10; // head.height();
-        this.scrollWidth = W + 12 * 18; //imageWidth
+        this.scrollWidth = NetworkScreenSize.EXPANDED_WIDTH;
       break;
     }
     scrollHeight = (SsnConsts.SQ + 1) * this.getLines() + buffer;
@@ -103,13 +107,14 @@ public class NetworkWidget {
         y += 160; //
       }
       case EXPANDED -> {
-        x += 80;
-        y += 256 + 140;
+        x = gui.getGuiLeft() + NetworkScreenSize.EXPANDED_SEARCH_LEFT;
+        y += this.getLines() * SsnConsts.SQ + 18;
       }
     }
+    int searchWidth = this.size == NetworkScreenSize.EXPANDED ? 80 : 85;
     searchBar = new EditBox(font,
         x, y,
-        85, font.lineHeight, null);
+        searchWidth, font.lineHeight, null);
     searchBar.setMaxLength(30);
     searchBar.setBordered(false);
     searchBar.setVisible(true);
@@ -121,7 +126,7 @@ public class NetworkWidget {
     x = gui.getGuiLeft() + 6;
     y = this.searchBar.getY() - 4;
     if (this.size == NetworkScreenSize.EXPANDED) {
-      x += 155;
+      x = searchBar.getX();
       y += 16;
     }
     directionBtn = new ButtonRequest(
@@ -157,8 +162,7 @@ public class NetworkWidget {
       x = searchBar.getX() - 19;
       y = searchBar.getY() + 13;
       if (this.getSize() == NetworkScreenSize.EXPANDED) {
-        //omg this is a bit of a mess i should refactor this
-        x = searchBar.getX() - 99;
+        x = gui.getGuiLeft() + NetworkScreenSize.EXPANDED_CRAFTING_LEFT + 62;
         y = searchBar.getY() - 2;
       }
       clearGridBtn = new ButtonRequest(
@@ -435,7 +439,7 @@ public class NetworkWidget {
         fieldHeight = 172;
       break;
       case EXPANDED:
-        fieldHeight = 390;
+        fieldHeight = head.height() + this.getLines() * row.height();
       break;
     }
     boolean inField = mouseX > (gui.getGuiLeft() + 7) && mouseX < (gui.getGuiLeft() + this.scrollWidth - 7)
@@ -513,6 +517,6 @@ public class NetworkWidget {
     blitSegment(ms, crafting, xpos, ypos);
     blitSegment(ms, crafting_right, xpos + W, ypos);
     ypos += crafting.height() - 4;
-    blitSegment(ms, player, xpos, ypos);
+    blitSegment(ms, player, xpos + NetworkScreenSize.EXPANDED_PLAYER_LEFT, ypos);
   }
 }

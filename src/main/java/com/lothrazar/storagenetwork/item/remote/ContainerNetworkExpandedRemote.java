@@ -8,6 +8,7 @@ import com.lothrazar.storagenetwork.api.DimPos;
 import com.lothrazar.storagenetwork.block.main.TileMain;
 import com.lothrazar.storagenetwork.gui.ContainerNetwork;
 import com.lothrazar.storagenetwork.gui.NetworkCraftingInventory;
+import com.lothrazar.storagenetwork.gui.NetworkScreenSize;
 import com.lothrazar.storagenetwork.gui.slot.SlotCraftingNetwork;
 import com.lothrazar.storagenetwork.registry.SsnRegistry;
 import com.lothrazar.storagenetwork.util.UtilInventory;
@@ -24,8 +25,7 @@ public class ContainerNetworkExpandedRemote extends ContainerNetwork {
 
   public ContainerNetworkExpandedRemote(int id, Inventory pInv) {
     super(SsnRegistry.Menus.EXPANDED_REMOTE.get(), id);
-    this.yPlayer = 256 + 196;
-    this.yCrafting = this.yPlayer - 64 + 7;
+    positionExpandedSlots(pInv.player.level());
     this.player = pInv.player;
     this.remote = pInv.player.getMainHandItem();
     if (this.remote.getItem() != SsnRegistry.Items.EXPANDED_REMOTE.get()) {
@@ -42,7 +42,7 @@ public class ContainerNetworkExpandedRemote extends ContainerNetwork {
     setCraftMatrix(new NetworkCraftingInventory(this, matrixStacks));
     this.playerInv = pInv;
     SlotCraftingNetwork slotCraftOutput = new SlotCraftingNetwork(this, playerInv.player, getCraftMatrix(), resultInventory, 0,
-        101, yPlayer - 46 + 7);
+        NetworkScreenSize.EXPANDED_CRAFTING_LEFT + 101, yPlayer - 46 + 7);
     slotCraftOutput.setTileMain(getTileMain());
     addSlot(slotCraftOutput);
     bindGrid();

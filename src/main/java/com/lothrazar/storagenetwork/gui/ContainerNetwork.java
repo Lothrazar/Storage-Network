@@ -10,6 +10,7 @@ import com.lothrazar.storagenetwork.capability.handler.ItemStackMatcher;
 import com.lothrazar.storagenetwork.network.StackRefreshClientMessage;
 import com.lothrazar.storagenetwork.registry.PacketRegistry;
 import com.lothrazar.storagenetwork.util.SsnConsts;
+import net.minecraft.client.Minecraft;
 import net.minecraft.core.NonNullList;
 import net.minecraft.network.protocol.game.ClientboundContainerSetSlotPacket;
 import net.minecraft.server.level.ServerPlayer;
@@ -47,6 +48,8 @@ public abstract class ContainerNetwork extends AbstractContainerMenu {
   protected int xPlayer = 8;
   protected int yPlayer = 174;
   protected int yCrafting = this.yPlayer - 64;
+  protected int xCrafting = 8;
+  private int expandedRows;
 
   protected ContainerNetwork(MenuType<?> type, int id) {
     super(type, id);
@@ -69,6 +72,25 @@ public abstract class ContainerNetwork extends AbstractContainerMenu {
 
   public List<Slot> getPlayerSlots() {
     return playerSlots;
+  }
+
+  protected void positionExpandedSlots(Level level) {
+    expandedRows = level.isClientSide ? ClientLayout.expandedRows() : NetworkScreenSize.EXPANDED.lines();
+    xPlayer += NetworkScreenSize.EXPANDED_PLAYER_LEFT;
+    xCrafting += NetworkScreenSize.EXPANDED_CRAFTING_LEFT;
+    yPlayer = 74 + expandedRows * SsnConsts.SQ;
+    yCrafting = yPlayer - 64 + 7;
+  }
+
+  public int getExpandedRows() {
+    return expandedRows;
+  }
+
+  private static class ClientLayout {
+
+    static int expandedRows() {
+      return NetworkScreenSize.expandedLinesForHeight(Minecraft.getInstance().getWindow().getGuiScaledHeight());
+    }
   }
 
   protected void bindPlayerInvo(Inventory playerInv) {
@@ -103,7 +125,7 @@ public abstract class ContainerNetwork extends AbstractContainerMenu {
     //3x3 crafting grid
     for (int i = 0; i < 3; ++i) {
       for (int j = 0; j < 3; ++j) {
-        Slot slot = addSlot(new Slot(matrix, index++, 8 + j * SsnConsts.SQ, yCrafting + i * SsnConsts.SQ));
+        Slot slot = addSlot(new Slot(matrix, index++, xCrafting + j * SsnConsts.SQ, yCrafting + i * SsnConsts.SQ));
         playerSlots.add(slot);
       }
     }
